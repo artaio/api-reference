@@ -389,6 +389,7 @@ defmodule DocsWeb.Schemas.Response.Shipment do
       "customs_process" => "ddu",
       "destination" => %{
         "access_restrictions" => [],
+        "location_type" => "residential",
         "address_line_1" => "87 Richardson St",
         "address_line_2" => nil,
         "address_line_3" => nil,
@@ -417,6 +418,7 @@ defmodule DocsWeb.Schemas.Response.Shipment do
       "object_count" => 1,
       "origin" => %{
         "access_restrictions" => [],
+        "location_type" => "commercial",
         "address_line_1" => "11 W 53rd St",
         "address_line_2" => nil,
         "address_line_3" => nil,

@@ -1,4 +1,5 @@
 defmodule DocsWeb.Schemas.Response.Location do
+  alias DocsWeb.Schemas.Fields
   alias OpenApiSpex.Schema
 
   require OpenApiSpex
@@ -15,6 +16,7 @@ defmodule DocsWeb.Schemas.Response.Location do
           description: "Id of location restriction type"
         }
       },
+      location_type: Fields.location_type(),
       address_line_1: %Schema{
         type: :string,
         description: "First line of address",

@@ -1,4 +1,5 @@
 defmodule DocsWeb.Schemas.RequestBody.RequestCreate do
+  alias DocsWeb.Schemas.Fields
   alias DocsWeb.Schemas.Payload.Object
   alias OpenApiSpex.Schema
 
@@ -63,6 +64,7 @@ defmodule DocsWeb.Schemas.RequestBody.RequestCreate do
                   example: "stairs_only"
                 }
               },
+              location_type: Fields.location_type(),
               address_line_1: %Schema{
                 type: :string,
                 description: "The first line of the location's street address",
@@ -168,6 +170,7 @@ defmodule DocsWeb.Schemas.RequestBody.RequestCreate do
                   example: "non_paved"
                 }
               },
+              location_type: Fields.location_type(),
               address_line_1: %Schema{
                 type: :string,
                 description: "The first line of the location's street address",
