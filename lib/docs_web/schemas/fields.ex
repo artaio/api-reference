@@ -388,6 +388,21 @@ defmodule DocsWeb.Schemas.Fields do
     })
   end
 
+  @doc """
+  The customer-provided type of a location. Accepted on request and hosted session create, and returned on
+  locations, where it is null when the customer did not give one.
+  """
+  def location_type() do
+    %Schema{
+      type: :string,
+      enum: ["commercial", "residential", nil],
+      nullable: true,
+      description:
+        "The type of location: `residential` for a home or `commercial` for a business. Arta uses it to price residential collection and delivery charges and to tell parcel carriers how to treat the address. Omit it, or send null, when the type is not known",
+      example: "residential"
+    }
+  end
+
   def location_fields() do
     %{
       access_restrictions: %Schema{

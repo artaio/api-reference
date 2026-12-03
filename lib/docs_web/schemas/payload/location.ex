@@ -6,7 +6,7 @@ defmodule DocsWeb.Schemas.Payload.Location do
   def call() do
     %Schema{
       type: :object,
-      properties: Fields.location_fields()
+      properties: Map.put(Fields.location_fields(), :location_type, Fields.location_type())
     }
   end
 end
