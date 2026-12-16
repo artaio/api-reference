@@ -163,6 +163,14 @@ defmodule DocsWeb.Schemas.Response.Shipment do
         example: 1
       },
       origin: Response.Location,
+      overview_url: %Schema{
+        type: :string,
+        nullable: true,
+        description:
+          "The URL of the shipment overview page on the Arta web platform, served from your organization's custom domain when one is set up. For a self-ship shipment, this page has the shipping labels and packing instructions. Returns null for a shipment booked before overview pages were available",
+        example:
+          "https://app.arta.io/overview/6b12c76a-5217-4cd6-82d8-7aa5265ebaad/5xTRnCvYkdMFdcFFMWUZaCmXz/Q4hW8pLm2sVnK7rTbYx3cZdEf"
+      },
       package_count: %Schema{
         type: :integer,
         format: :int64,
@@ -435,6 +443,8 @@ defmodule DocsWeb.Schemas.Response.Shipment do
         "region" => "NY",
         "title" => "Warehouse"
       },
+      "overview_url" =>
+        "https://app.arta.io/overview/6b12c76a-5217-4cd6-82d8-7aa5265ebaad/5xTRnCvYkdMFdcFFMWUZaCmXz/Q4hW8pLm2sVnK7rTbYx3cZdEf",
       "package_count" => 1,
       "packages" => [
         %{
