@@ -25,12 +25,6 @@ defmodule DocsWeb.Schemas.Response.SelfShipCollection do
         example: "ACME-S3GP24",
         pattern: "^[A-Z]+-[A-Z0-9]{6}$"
       },
-      confirmation_code: %Schema{
-        type: :string,
-        description:
-          "The confirmation code the carrier issued for the collection. Use it as the reference when contacting the carrier about the collection.",
-        example: "PRG250101"
-      },
       created_at: %Schema{
         type: :string,
         description:
@@ -131,6 +125,12 @@ defmodule DocsWeb.Schemas.Response.SelfShipCollection do
             description: "Carrier identifier",
             enum: ["fedex", "dhl"]
           },
+          carrier_reference: %Schema{
+            type: :string,
+            description:
+              "The reference that the carrier issued for the collection. Use it when you contact the carrier about the collection. This field is response-only. You cannot set it when you create a collection.",
+            example: "PRG250101"
+          },
           code: %Schema{
             type: :string,
             description: "Service level code",
@@ -195,7 +195,6 @@ defmodule DocsWeb.Schemas.Response.SelfShipCollection do
       "id" => "550e8400-e29b-41d4-a716-446655440000",
       "status" => "scheduled",
       "shortcode" => "ACME-S3GP24",
-      "confirmation_code" => "PRG250101",
       "created_at" => "2026-03-01T12:00:00.000000",
       "updated_at" => "2026-03-01T12:00:00.000000",
       "closed_at" => nil,
@@ -218,6 +217,7 @@ defmodule DocsWeb.Schemas.Response.SelfShipCollection do
       },
       "service" => %{
         "carrier" => "dhl",
+        "carrier_reference" => "PRG250101",
         "code" => "express",
         "route" => "international",
         "declared_value" => "500.00",
