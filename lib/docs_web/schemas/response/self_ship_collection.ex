@@ -125,6 +125,12 @@ defmodule DocsWeb.Schemas.Response.SelfShipCollection do
             description: "Carrier identifier",
             enum: ["fedex", "dhl"]
           },
+          carrier_reference: %Schema{
+            type: :string,
+            description:
+              "The reference that the carrier issued for the collection. Use it when you contact the carrier about the collection. This field is response-only. You cannot set it when you create a collection.",
+            example: "PRG250101"
+          },
           code: %Schema{
             type: :string,
             description: "Service level code",
@@ -211,6 +217,7 @@ defmodule DocsWeb.Schemas.Response.SelfShipCollection do
       },
       "service" => %{
         "carrier" => "dhl",
+        "carrier_reference" => "PRG250101",
         "code" => "express",
         "route" => "international",
         "declared_value" => "500.00",
